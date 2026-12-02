@@ -3,4 +3,20 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="transparent">#00000000</color>"
+    <color name="mm_primary">#4F46E5</color>
+    <color name="mm_background">#F7F8FA</color>
+    <color name="mm_surface">#FFFFFF</color>
+    <color name="mm_border">#E5E7EB</color>
+    <color name="mm_segment_track">#E9EBF0</color>
+    <color name="mm_text_primary">#111827</color>
+    <color name="mm_text_secondary">#6B7280</color>
+    <color name="mm_text_muted">#9CA3AF</color>
+    <color name="mm_green">#15803D</color>
+    <color name="mm_orange">#C2410C</color>
+
+    <color name="mm_avatar_teal">#14B8A6</color>
+    <color name="mm_avatar_amber">#F59E0B</color>
+    <color name="mm_avatar_pink">#EC4899</color>
+    <color name="mm_avatar_violet">#8B5CF6</color>
+    <color name="mm_avatar_green">#10B981</color>
 </resources>

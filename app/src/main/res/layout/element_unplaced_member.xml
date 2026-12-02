@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One row in the "Not placed yet" checklist (RecyclerView item). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/row_member"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="center_vertical"
+        android:minHeight="56dp"
+        android:orientation="horizontal"
+        android:paddingStart="4dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="6dp">
+
+        <com.google.android.material.checkbox.MaterialCheckBox
+            android:id="@+id/check_member"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:checked="true"
+            app:buttonTint="@color/mm_primary"
+            app:buttonIconTint="@android:color/white" />
+
+        <TextView
+            android:id="@+id/text_avatar"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:background="@drawable/bg_avatar_circle"
+            android:backgroundTint="@color/mm_avatar_teal"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:textColor="@android:color/white"
+            android:textSize="12sp"
+            tools:text="FN" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/text_member_name"
+                style="@style/MM.Text.RowTitle"
+                tools:text="Fajar Nugroho" />
+
+            <TextView
+                android:id="@+id/text_member_status"
+                style="@style/MM.Text.RowSubtitle"
+                android:textSize="13sp"
+                tools:text="No team picked" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Hide on the last item. -->
+    <View
+        android:id="@+id/divider_member"
+        style="@style/MM.Divider"
+        android:layout_marginStart="64dp" />
+</LinearLayout>
