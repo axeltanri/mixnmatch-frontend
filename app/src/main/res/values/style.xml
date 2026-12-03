@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- res/values/styles.xml : all MixnMatch styles in one file, grouped by type -->
 <resources>
-    <!-- Toolbar -->
+
+    <!-- Empty parents: Android treats "MM.Text.RowTitle" as a child of "MM.Text" -->
+    <style name="MM" />
+    <style name="MM.Text" />
+    <style name="MM.Heat" />
+
+
+    <!-- ===== Toolbar ===== -->
     <style name="TextAppearance.MM.ToolbarTitle" parent="TextAppearance.Material3.TitleLarge">
         <item name="android:textSize">18sp</item>
         <item name="android:textStyle">bold</item>
@@ -11,7 +19,7 @@
         <item name="android:textColor">@color/mm_text_secondary</item>
     </style>
 
-    <!-- Text -->
+    <!-- ===== Text ===== -->
     <style name="MM.Text.RowTitle">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
@@ -40,8 +48,24 @@
         <item name="android:fontFamily">sans-serif-medium</item>
         <item name="android:textColor">@color/mm_text_secondary</item>
     </style>
+    <style name="MM.Text.SectionLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">@color/mm_text_muted</item>
+    </style>
+    <style name="MM.Text.CardTitle">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/mm_text_primary</item>
+    </style>
 
-    <!-- Cards -->
+    <!-- ===== Cards ===== -->
     <style name="MM.Card" parent="Widget.Material3.CardView.Outlined">
         <item name="cardBackgroundColor">@color/mm_surface</item>
         <item name="cardCornerRadius">14dp</item>
@@ -55,11 +79,244 @@
         <item name="android:layout_weight">1</item>
         <item name="contentPadding">12dp</item>
     </style>
+    <style name="MM.Card.Action">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="contentPadding">16dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
 
-    <!-- Divider -->
+    <!-- ===== Avatars and icons ===== -->
+    <style name="MM.Avatar">
+        <item name="android:layout_width">44dp</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="android:background">@drawable/bg_avatar_circle</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@android:color/white</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+    <style name="MM.Avatar.Stack">
+        <item name="android:layout_width">36dp</item>
+        <item name="android:layout_height">36dp</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:layout_marginStart">-8dp</item>
+        <item name="android:foreground">@drawable/fg_avatar_ring_primary</item>
+    </style>
+    <style name="MM.IconTile">
+        <item name="android:layout_width">40dp</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:padding">9dp</item>
+        <item name="android:background">@drawable/bg_icon_tile</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <!-- ===== Divider ===== -->
     <style name="MM.Divider">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">1dp</item>
         <item name="android:background">@color/mm_border</item>
+    </style>
+
+    <!-- ===== Rows and controls ===== -->
+    <style name="MM.Row">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">46dp</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingHorizontal">14dp</item>
+        <item name="android:paddingVertical">10dp</item>
+    </style>
+    <style name="MM.Divider.Inset">
+        <item name="android:layout_marginStart">14dp</item>
+        <item name="android:layout_marginEnd">14dp</item>
+    </style>
+    <style name="MM.Switch">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">32dp</item>
+        <item name="thumbTint">@android:color/white</item>
+        <item name="trackTint">@color/switch_state</item>
+        <item name="trackDecorationTint">@android:color/transparent</item>
+    </style>
+    <style name="MM.Radio">
+        <item name="android:layout_width">20dp</item>
+        <item name="android:layout_height">20dp</item>
+        <item name="android:layout_marginEnd">12dp</item>
+        <item name="android:button">@null</item>
+        <item name="android:background">@drawable/btn_radio_mm</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:clickable">false</item>
+        <item name="android:focusable">false</item>
+    </style>
+    <style name="MM.Button.Primary" parent="Widget.Material3.Button">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:textColor">@android:color/white</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="backgroundTint">@color/mm_primary</item>
+        <item name="cornerRadius">10dp</item>
+    </style>
+    <style name="MM.Button.Soft" parent="Widget.Material3.Button">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">34dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="cornerRadius">10dp</item>
+        <item name="android:textColor">@color/mm_primary</item>
+        <item name="backgroundTint">@color/mm_primary_soft</item>
+    </style>
+    <style name="MM.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">34dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="cornerRadius">10dp</item>
+        <item name="android:textColor">@color/mm_text_primary</item>
+        <item name="strokeColor">@color/mm_border</item>
+    </style>
+    <style name="MM.IconButton">
+        <item name="android:layout_width">44dp</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:scaleType">center</item>
+    </style>
+    <style name="MM.Avatar.Small" parent="MM.Avatar">
+        <item name="android:layout_width">28dp</item>
+        <item name="android:layout_height">28dp</item>
+        <item name="android:layout_marginStart">-8dp</item>
+        <item name="android:foreground">@drawable/fg_avatar_ring_surface</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+
+    <!-- ===== Stepper ===== -->
+    <style name="MM.Stepper">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_stepper</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+    </style>
+    <style name="MM.Stepper.Button">
+        <item name="android:layout_width">30dp</item>
+        <item name="android:layout_height">30dp</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:padding">0dp</item>
+        <item name="android:scaleType">center</item>
+    </style>
+    <style name="MM.Stepper.Value">
+        <item name="android:layout_width">28dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/mm_text_primary</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- ===== Availability heatmap ===== -->
+    <style name="MM.Heat.Row">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">2dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+    </style>
+    <style name="MM.Heat.Time">
+        <item name="android:layout_width">34dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textColor">@color/mm_text_muted</item>
+        <item name="android:textSize">10sp</item>
+    </style>
+    <style name="MM.Heat.Cell">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">13dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginStart">3dp</item>
+        <item name="android:background">@drawable/bg_heat_cell</item>
+        <item name="android:backgroundTint">@color/mm_heat_0</item>
+    </style>
+    <style name="MM.Heat.Day">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginStart">3dp</item>
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+    <style name="MM.Heat.Legend">
+        <item name="android:layout_width">12dp</item>
+        <item name="android:layout_height">12dp</item>
+        <item name="android:layout_marginStart">3dp</item>
+        <item name="android:background">@drawable/bg_heat_cell</item>
+    </style>
+    <style name="MM.Heat.LegendText">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/mm_text_muted</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+
+    <!-- ===== Badges, tiles and list buttons ===== -->
+    <style name="MM.Badge">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_pill</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:paddingTop">3dp</item>
+        <item name="android:paddingBottom">3dp</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="MM.Tile" parent="MM.Avatar">
+        <item name="android:layout_width">40dp</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:background">@drawable/bg_rounded_12</item>
+    </style>
+    <style name="MM.Avatar.Small.Team">
+        <item name="android:layout_width">30dp</item>
+        <item name="android:layout_height">30dp</item>
+    </style>
+    <style name="MM.Button.Secondary" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:textColor">@color/mm_text_primary</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="backgroundTint">@color/mm_surface</item>
+        <item name="strokeColor">@color/mm_border</item>
+        <item name="cornerRadius">10dp</item>
+    </style>
+    <style name="MM.Button.Join" parent="MM.Button.Soft">
+        <item name="android:textColor">@color/join_button_text</item>
+        <item name="backgroundTint">@color/join_button_bg</item>
     </style>
 </resources>

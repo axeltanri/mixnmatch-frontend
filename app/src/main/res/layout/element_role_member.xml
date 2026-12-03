@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- res/layout/ : one owner/admin row on Group settings.
+     The adapter hides text_role_status when empty and colors badge_role:
+     Owner = mm_primary_soft / mm_primary, Admin = mm_success_soft / mm_green. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout style="@style/MM.Row">
+
+        <TextView
+            android:id="@+id/avatar"
+            style="@style/MM.Avatar"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginEnd="12dp"
+            android:textSize="13sp"
+            tools:backgroundTint="@color/mm_avatar_indigo"
+            tools:text="RP" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/text_role_name"
+                style="@style/MM.Text.RowTitle"
+                android:ellipsize="end"
+                android:maxLines="1"
+                tools:text="Rina Putri" />
+
+            <TextView
+                android:id="@+id/text_role_status"
+                style="@style/MM.Text.RowSubtitle"
+                android:layout_marginTop="2dp"
+                android:textSize="13sp"
+                tools:text="You" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/badge_role"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_pill"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="3dp"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            tools:backgroundTint="@color/mm_success_soft"
+            tools:text="Admin"
+            tools:textColor="@color/mm_green" />
+    </LinearLayout>
+
+    <View style="@style/MM.Divider.Inset" />
+</LinearLayout>

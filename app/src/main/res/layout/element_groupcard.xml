@@ -1,65 +1,90 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- res/layout/ : one group on Home.
+     Adapter: badge_role  Admin = mm_success_soft / mm_green, Owner = mm_primary_soft / mm_primary,
+                          Member = mm_heat_0 / mm_text_secondary.
+              groupNotification  hide when empty; set text color and drawable tint together. -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/elementGroupCard"
+    style="@style/MM.Card"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layout_marginTop="10dp"
     android:clickable="true"
     android:focusable="true"
-    android:foreground="?attr/selectableItemBackground"
-    app:cardCornerRadius="14dp"
-    android:layout_margin="1dp"
-    tools:showIn="@layout/activity_main">
+    app:contentPadding="14dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="center_vertical"
         android:orientation="horizontal">
 
-        <androidx.cardview.widget.CardView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_margin="10dp"
-            android:layout_gravity="center"
-            app:cardCornerRadius="12dp">
-
-            <ImageView
-                android:id="@+id/groupIv"
-                android:layout_width="50dp"
-                android:layout_height="50dp"
-                android:background="@color/black" />
-
-        </androidx.cardview.widget.CardView>
+        <TextView
+            android:id="@+id/groupTile"
+            style="@style/MM.Tile"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:textSize="18sp"
+            tools:backgroundTint="@color/mm_avatar_indigo"
+            tools:text="12A" />
 
         <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:layout_margin="10dp">
+            android:layout_marginHorizontal="14dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
 
-            <TextView
-                android:id="@+id/groupTitle"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Class 12A"
-                android:textSize="@dimen/subHeader_TextSize"
-                android:textStyle="bold"/>
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/groupTitle"
+                    style="@style/MM.Text.CardTitle"
+                    android:ellipsize="end"
+                    android:maxWidth="170dp"
+                    android:maxLines="1"
+                    tools:text="Class 12A" />
+
+                <TextView
+                    android:id="@+id/badge_role"
+                    style="@style/MM.Badge"
+                    android:layout_marginStart="8dp"
+                    tools:backgroundTint="@color/mm_success_soft"
+                    tools:text="Admin"
+                    tools:textColor="@color/mm_green" />
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/groupInfo"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="32 members . 2 activities"/>
+                style="@style/MM.Text.RowSubtitle"
+                android:layout_marginTop="3dp"
+                android:textSize="13sp"
+                tools:text="32 members · 2 activities" />
 
             <TextView
                 android:id="@+id/groupNotification"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginVertical="5dp"
-                android:text="● This is an example"/>
+                android:layout_marginTop="6dp"
+                android:drawablePadding="6dp"
+                android:gravity="center_vertical"
+                android:textSize="12sp"
+                app:drawableStartCompat="@drawable/bg_dot"
+                app:drawableTint="@color/mm_orange"
+                tools:text="Team picking open in Mathematics"
+                tools:textColor="@color/mm_orange" />
         </LinearLayout>
 
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_chevron_right_muted" />
     </LinearLayout>
-
-</androidx.cardview.widget.CardView>
+</com.google.android.material.card.MaterialCardView>

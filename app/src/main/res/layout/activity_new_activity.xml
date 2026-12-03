@@ -1,0 +1,396 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- res/layout/ : 07 New activity (owner or admin sets up teams).
+     Layout only. Sample text uses tools: so it shows in the preview but not in the app. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/mm_background"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <!-- ===== Top app bar ===== -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/mm_surface"
+        app:navigationContentDescription="Close"
+        app:navigationIcon="@drawable/ic_close"
+        app:subtitleTextAppearance="@style/TextAppearance.MM.ToolbarSubtitle"
+        app:titleTextAppearance="@style/TextAppearance.MM.ToolbarTitle"
+        tools:subtitle="Class 12A"
+        app:title="New activity">
+
+        <TextView
+            android:id="@+id/button_save"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end|center_vertical"
+            android:layout_marginEnd="8dp"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:padding="8dp"
+            android:text="Save"
+            android:textColor="@color/mm_primary"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+    </com.google.android.material.appbar.MaterialToolbar>
+
+    <View style="@style/MM.Divider" />
+
+    <!-- ===== Scrollable content ===== -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll_content"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Activity name -->
+            <TextView
+                style="@style/MM.Text.RowSubtitle"
+                android:labelFor="@+id/input_activity_name"
+                android:text="Activity name"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/input_activity_name"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_input"
+                android:hint="e.g. Mathematics"
+                android:importantForAutofill="no"
+                android:inputType="textCapWords"
+                android:paddingHorizontal="14dp"
+                android:textColor="@color/mm_text_primary"
+                android:textColorHint="@color/mm_text_muted"
+                android:textSize="15sp"
+                tools:text="Mathematics" />
+
+            <TextView
+                style="@style/MM.Text.SectionLabel"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="10dp"
+                android:text="Teams" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_teams"
+                style="@style/MM.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        style="@style/MM.Row">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/MM.Text.RowTitle"
+                                android:text="Number of teams" />
+                        </LinearLayout>
+
+                        <LinearLayout style="@style/MM.Stepper">
+
+                            <ImageButton
+                                android:id="@+id/button_team_count_minus"
+                                style="@style/MM.Stepper.Button"
+                                android:contentDescription="Fewer teams"
+                                android:src="@drawable/ic_minus" />
+
+                            <TextView
+                                android:id="@+id/text_team_count_value"
+                                style="@style/MM.Stepper.Value"
+                                tools:text="4" />
+
+                            <ImageButton
+                                android:id="@+id/button_team_count_plus"
+                                style="@style/MM.Stepper.Button"
+                                android:contentDescription="More teams"
+                                android:src="@drawable/ic_plus" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <View style="@style/MM.Divider.Inset" />
+
+                    <LinearLayout
+                        style="@style/MM.Row">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/MM.Text.RowTitle"
+                                android:text="Same size for every team" />
+
+                            <TextView
+                                style="@style/MM.Text.RowSubtitle"
+                                android:layout_marginTop="2dp"
+                                android:textSize="13sp"
+                                android:text="Turn off to set each team\'s size" />
+                        </LinearLayout>
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/switch_same_size"
+                            style="@style/MM.Switch"
+                            android:checked="false"
+                            android:contentDescription="Same size for every team" />
+                    </LinearLayout>
+
+                    <View style="@style/MM.Divider.Inset" />
+
+                    <!-- Per-team sizes, two per row. Items come from element_team_size.xml. -->
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/recycler_team_sizes"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:nestedScrollingEnabled="false"
+                        android:overScrollMode="never"
+                        android:paddingHorizontal="9dp"
+                        android:paddingVertical="5dp"
+                        app:spanCount="2"
+                        app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                        tools:itemCount="4"
+                        tools:listitem="@layout/element_team_size" />
+
+                    <TextView
+                        android:id="@+id/text_slot_status"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:drawablePadding="6dp"
+                        android:gravity="center_vertical"
+                        android:paddingHorizontal="14dp"
+                        android:paddingBottom="12dp"
+                        android:textColor="@color/mm_green"
+                        android:textSize="13sp"
+                        app:drawableStartCompat="@drawable/ic_check_small"
+                        tools:text="31 slots for 31 members" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                style="@style/MM.Text.SectionLabel"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="10dp"
+                android:text="How members join a team" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_join_mode"
+                style="@style/MM.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <!-- Only one radio may be checked: toggle them from code when a row is tapped -->
+
+                    <LinearLayout
+                        android:id="@+id/row_join_pick"
+                        style="@style/MM.Row"
+                        android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <com.google.android.material.radiobutton.MaterialRadioButton
+                            android:id="@+id/radio_pick"
+                            style="@style/MM.Radio"
+                            android:checked="true"
+                            android:contentDescription="Members pick" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/MM.Text.RowTitle"
+                                android:text="Members pick" />
+
+                            <TextView
+                                style="@style/MM.Text.RowSubtitle"
+                                android:layout_marginTop="2dp"
+                                android:textSize="13sp"
+                                android:text="Anyone can join a team with an open slot" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <View style="@style/MM.Divider.Inset" />
+
+                    <LinearLayout
+                        android:id="@+id/row_join_random"
+                        style="@style/MM.Row"
+                        android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <com.google.android.material.radiobutton.MaterialRadioButton
+                            android:id="@+id/radio_random"
+                            style="@style/MM.Radio"
+                            android:checked="false"
+                            android:contentDescription="Random" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/MM.Text.RowTitle"
+                                android:text="Random" />
+
+                            <TextView
+                                style="@style/MM.Text.RowSubtitle"
+                                android:layout_marginTop="2dp"
+                                android:textSize="13sp"
+                                android:text="Everyone is shuffled into teams at once" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <View style="@style/MM.Divider.Inset" />
+
+                    <LinearLayout
+                        android:id="@+id/row_join_assign"
+                        style="@style/MM.Row"
+                        android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <com.google.android.material.radiobutton.MaterialRadioButton
+                            android:id="@+id/radio_assign"
+                            style="@style/MM.Radio"
+                            android:checked="false"
+                            android:contentDescription="Admins assign" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/MM.Text.RowTitle"
+                                android:text="Admins assign" />
+
+                            <TextView
+                                style="@style/MM.Text.RowSubtitle"
+                                android:layout_marginTop="2dp"
+                                android:textSize="13sp"
+                                android:text="Owner and admins place each member" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <View style="@style/MM.Divider.Inset" />
+
+                    <LinearLayout
+                        android:id="@+id/row_deadline"
+                        style="@style/MM.Row"
+                        android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/MM.Text.RowTitle"
+                                android:text="Picking deadline" />
+
+                            <TextView
+                                android:id="@+id/text_deadline"
+                                style="@style/MM.Text.RowSubtitle"
+                                android:layout_marginTop="2dp"
+                                android:textSize="13sp"
+                                tools:text="Fri, 10 Oct · 17:00" />
+                        </LinearLayout>
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_chevron_right_muted" />
+                    </LinearLayout>
+
+                    <View style="@style/MM.Divider.Inset" />
+
+                    <LinearLayout
+                        style="@style/MM.Row">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/MM.Text.RowTitle"
+                                android:text="Randomize the rest after deadline" />
+
+                            <TextView
+                                style="@style/MM.Text.RowSubtitle"
+                                android:layout_marginTop="2dp"
+                                android:textSize="13sp"
+                                android:text="Admins can also pick who gets placed" />
+                        </LinearLayout>
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/switch_randomize_rest"
+                            style="@style/MM.Switch"
+                            android:checked="true"
+                            android:contentDescription="Randomize the rest after deadline" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- ===== Bottom action bar ===== -->
+    <View style="@style/MM.Divider" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/mm_surface"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="12dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button_create_activity"
+            style="@style/MM.Button.Primary"
+            android:text="Create activity" />
+    </FrameLayout>
+</LinearLayout>

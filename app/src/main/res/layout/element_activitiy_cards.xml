@@ -1,145 +1,116 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- res/layout/ : one activity on the Group page.
+     Adapter:
+       badge_status   Picking open = mm_warning_soft / mm_orange, Teams final = mm_success_soft / mm_green,
+                      Draft = mm_heat_0 / mm_text_secondary
+       progress       primary while picking, mm_green when done, hidden for drafts
+       text_footer    icon: ic_clock_warning, ic_check_primary or ic_clock_muted, with matching text color -->
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/MM.Card"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginVertical="5dp"
-    app:cardBackgroundColor="#FFFFFF"
-    app:strokeColor="#E2E8F0"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:clickable="true">
-    
+    android:layout_marginTop="10dp"
+    android:clickable="true"
+    android:focusable="true"
+    app:contentPadding="16dp">
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="16dp"
         android:orientation="vertical">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                app:contentPadding="5dp"
-                app:cardBackgroundColor="#6366F1"
-                app:strokeWidth="0dp">
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="M"
-                    android:textColor="@color/white"
-                    android:textStyle="bold"
-                    android:layout_gravity="center"/>
-
-                <ImageView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:src=""/>
-            </com.google.android.material.card.MaterialCardView>
+            <TextView
+                android:id="@+id/activity_tile"
+                style="@style/MM.Tile"
+                tools:backgroundTint="@color/mm_avatar_indigo"
+                tools:text="M" />
 
             <LinearLayout
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
+                android:layout_marginHorizontal="12dp"
                 android:layout_weight="1"
-                android:layout_marginHorizontal="10dp">
+                android:orientation="vertical">
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Mathematics"
-                    android:textSize="@dimen/subHeader_TextSize"
-                    android:textStyle="bold"/>
+                    android:id="@+id/text_activity_name"
+                    style="@style/MM.Text.CardTitle"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    tools:text="Mathematics" />
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="1 teams · up to 8 per team "/>
+                    android:id="@+id/text_activity_info"
+                    style="@style/MM.Text.RowSubtitle"
+                    android:layout_marginTop="2dp"
+                    android:textSize="13sp"
+                    tools:text="4 teams · up to 8 per team" />
             </LinearLayout>
 
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-
-                app:cardBackgroundColor="#FEF3C7"
-                app:contentPaddingTop="3dp"
-                app:contentPaddingBottom="3dp"
-                app:contentPaddingLeft="8dp"
-                app:contentPaddingRight="8dp"
-                app:strokeWidth="0dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Picking Open"
-                    android:textColor="#B45309"
-                    android:textStyle="bold"
-                    android:textSize="@dimen/status_TextSize"/>
-            </com.google.android.material.card.MaterialCardView>
+            <TextView
+                android:id="@+id/badge_status"
+                style="@style/MM.Badge"
+                tools:backgroundTint="@color/mm_warning_soft"
+                tools:text="Picking open"
+                tools:textColor="@color/mm_orange" />
         </LinearLayout>
-        
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:weightSum="2"
-            android:layout_marginVertical="12dp">
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
 
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="1 of 30 placed"
-                android:textStyle="bold"
-                android:layout_weight="1"/>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="7 open slots"
-                android:textColor="#475569"
+                android:id="@+id/text_placed"
+                style="@style/MM.Text.RowTitle"
+                android:layout_width="0dp"
                 android:layout_weight="1"
-                android:gravity="end"/>
-
-        </LinearLayout>
-
-        <ProgressBar
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:progressTint="#4F46E5"
-            android:progress="10"
-            style="@style/Widget.AppCompat.ProgressBar.Horizontal"/>
-        
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginVertical="5dp"
-            android:background="#E2E8F0"/>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginVertical="5dp">
-            
-            <ImageView
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:src="@drawable/baseline_access_time_24"
-                android:tint="#B45309"/>
+                android:textSize="13sp"
+                tools:text="24 of 31 placed" />
 
             <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="5dp"
-                android:text="Picking closes Fri, 10 Oct · 17.00"
-                android:textStyle="bold"
-                android:textColor="#B45309"/>
-
+                android:id="@+id/text_open_slots"
+                style="@style/MM.Text.RowSubtitle"
+                android:textSize="13sp"
+                tools:text="7 open slots" />
         </LinearLayout>
 
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/progress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            app:indicatorColor="@color/mm_primary"
+            app:indicatorTrackGapSize="0dp"
+            app:trackColor="@color/mm_heat_0"
+            app:trackCornerRadius="3dp"
+            app:trackStopIndicatorSize="0dp"
+            app:trackThickness="6dp"
+            tools:progress="77" />
 
+        <View
+            style="@style/MM.Divider"
+            android:layout_marginTop="12dp" />
+
+        <TextView
+            android:id="@+id/text_footer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:drawablePadding="6dp"
+            android:gravity="center_vertical"
+            android:textSize="13sp"
+            tools:drawableStart="@drawable/ic_clock_warning"
+            tools:text="Picking closes Fri, 10 Oct · 17:00"
+            tools:textColor="@color/mm_orange" />
     </LinearLayout>
-
 </com.google.android.material.card.MaterialCardView>

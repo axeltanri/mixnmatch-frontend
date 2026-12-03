@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- res/layout/ : one "Team N  - 8 +" cell in the New activity size grid -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="5dp"
+    android:background="@drawable/bg_rounded_10"
+    android:backgroundTint="@color/mm_background"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="10dp"
+    android:paddingVertical="6dp">
+
+    <TextView
+        android:id="@+id/text_team_label"
+        style="@style/MM.Text.RowTitle"
+        android:layout_width="0dp"
+        android:layout_marginEnd="6dp"
+        android:layout_weight="1"
+        android:maxLines="1"
+        android:textSize="14sp"
+        tools:text="Team 1" />
+
+    <LinearLayout style="@style/MM.Stepper">
+
+        <ImageButton
+            android:id="@+id/button_team_size_minus"
+            style="@style/MM.Stepper.Button"
+            android:contentDescription="Fewer members"
+            android:src="@drawable/ic_minus" />
+
+        <TextView
+            android:id="@+id/text_team_size_value"
+            style="@style/MM.Stepper.Value"
+            tools:text="8" />
+
+        <ImageButton
+            android:id="@+id/button_team_size_plus"
+            style="@style/MM.Stepper.Button"
+            android:contentDescription="More members"
+            android:src="@drawable/ic_plus" />
+    </LinearLayout>
+</LinearLayout>

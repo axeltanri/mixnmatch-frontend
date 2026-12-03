@@ -1,0 +1,551 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- res/layout/ : 05 Find a time (when is the whole team free).
+     Layout only. Sample text uses tools: so it shows in the preview but not in the app. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/mm_background"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <!-- ===== Top app bar ===== -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/mm_surface"
+        app:navigationContentDescription="Back"
+        app:navigationIcon="@drawable/round_arrow_back_ios_new_24"
+        app:subtitleTextAppearance="@style/TextAppearance.MM.ToolbarSubtitle"
+        app:titleTextAppearance="@style/TextAppearance.MM.ToolbarTitle"
+        tools:subtitle="Team 3 · Physics"
+        app:title="Find a time" />
+
+    <View style="@style/MM.Divider" />
+
+    <!-- ===== Scrollable content ===== -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll_content"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Week picker -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/MM.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="2dp">
+
+                    <ImageButton
+                        android:id="@+id/button_previous_week"
+                        style="@style/MM.IconButton"
+                        android:contentDescription="Previous week"
+                        android:src="@drawable/ic_chevron_left" />
+
+                    <TextView
+                        android:id="@+id/text_week_range"
+                        style="@style/MM.Text.RowTitle"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        tools:text="13 – 19 Oct 2026" />
+
+                    <ImageButton
+                        android:id="@+id/button_next_week"
+                        style="@style/MM.IconButton"
+                        android:contentDescription="Next week"
+                        android:src="@drawable/ic_chevron_right" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Who has shared their free times -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/MM.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="12dp">
+
+                    <!-- Set alpha to 0.35 on members who have not shared yet -->
+                    <LinearLayout
+                        android:id="@+id/avatar_stack"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/MM.Avatar.Small"
+                            android:layout_marginStart="0dp"
+                            android:backgroundTint="@color/mm_avatar_indigo"
+                            tools:text="RP" />
+
+                        <TextView
+                            style="@style/MM.Avatar.Small"
+                            android:backgroundTint="@color/mm_avatar_sky"
+                            tools:text="BS" />
+
+                        <TextView
+                            style="@style/MM.Avatar.Small"
+                            android:backgroundTint="@color/mm_avatar_pink"
+                            tools:text="CL" />
+
+                        <TextView
+                            style="@style/MM.Avatar.Small"
+                            android:backgroundTint="@color/mm_avatar_teal"
+                            tools:text="DP" />
+
+                        <TextView
+                            style="@style/MM.Avatar.Small"
+                            android:backgroundTint="@color/mm_avatar_amber"
+                            tools:alpha="0.35"
+                            tools:text="EW" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/text_shared_count"
+                            style="@style/MM.Text.RowTitle"
+                            android:textSize="14sp"
+                            tools:text="4 of 5 shared" />
+
+                        <TextView
+                            android:id="@+id/text_waiting_for"
+                            style="@style/MM.Text.RowSubtitle"
+                            tools:text="Waiting for Eka" />
+                    </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/button_remind"
+                        style="@style/MM.Button.Soft"
+                        android:text="Remind"
+                        app:icon="@drawable/ic_bell"
+                        app:iconGravity="textStart"
+                        app:iconSize="16dp"
+                        app:iconTint="@color/mm_primary" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Times when everyone is free. Rows come from element_free_slot.xml. -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_everyone_free"
+                style="@style/MM.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:cardBackgroundColor="@color/mm_success_soft"
+                app:contentPadding="14dp"
+                app:strokeColor="@color/mm_success_border">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/MM.Text.RowTitle"
+                        android:layout_marginBottom="2dp"
+                        android:drawablePadding="6dp"
+                        android:gravity="center_vertical"
+                        android:text="Everyone is free"
+                        android:textColor="@color/mm_green"
+                        app:drawableStartCompat="@drawable/ic_check" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/recycler_free_slots"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:nestedScrollingEnabled="false"
+                        android:overScrollMode="never"
+                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                        tools:itemCount="3"
+                        tools:listitem="@layout/element_free_slot" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Team availability heatmap. In each row_heat_XX, child 0 is the hour label and
+                 children 1-7 are Monday to Sunday. Set each cell's backgroundTint from code. -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_availability"
+                style="@style/MM.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:contentPadding="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/MM.Text.RowTitle"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:text="Team availability" />
+
+                        <TextView
+                            style="@style/MM.Heat.LegendText"
+                            android:text="0" />
+
+                        <View
+                            style="@style/MM.Heat.Legend"
+                            android:backgroundTint="@color/mm_heat_0" />
+
+                        <View
+                            style="@style/MM.Heat.Legend"
+                            android:backgroundTint="@color/mm_heat_1" />
+
+                        <View
+                            style="@style/MM.Heat.Legend"
+                            android:backgroundTint="@color/mm_heat_2" />
+
+                        <View
+                            style="@style/MM.Heat.Legend"
+                            android:backgroundTint="@color/mm_heat_3" />
+
+                        <View
+                            style="@style/MM.Heat.Legend"
+                            android:backgroundTint="@color/mm_heat_4" />
+
+                        <View
+                            style="@style/MM.Heat.Legend"
+                            android:backgroundTint="@color/mm_heat_all" />
+
+                        <TextView
+                            style="@style/MM.Heat.LegendText"
+                            android:layout_marginStart="3dp"
+                            android:text="All" />
+                    </LinearLayout>
+
+                    <!-- Day header -->
+                    <LinearLayout
+                        android:id="@+id/row_heat_days"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <Space
+                            android:layout_width="34dp"
+                            android:layout_height="1dp" />
+
+                        <LinearLayout style="@style/MM.Heat.Day">
+
+                            <TextView
+                                style="@style/MM.Text.RowSubtitle"
+                                android:text="Mon"
+                                android:textSize="11sp" />
+
+                            <TextView
+                                style="@style/MM.Text.RowTitle"
+                                android:textSize="12sp"
+                                tools:text="13" />
+                        </LinearLayout>
+
+                        <LinearLayout style="@style/MM.Heat.Day">
+
+                            <TextView
+                                style="@style/MM.Text.RowSubtitle"
+                                android:text="Tue"
+                                android:textSize="11sp" />
+
+                            <TextView
+                                style="@style/MM.Text.RowTitle"
+                                android:textSize="12sp"
+                                tools:text="14" />
+                        </LinearLayout>
+
+                        <LinearLayout style="@style/MM.Heat.Day">
+
+                            <TextView
+                                style="@style/MM.Text.RowSubtitle"
+                                android:text="Wed"
+                                android:textSize="11sp" />
+
+                            <TextView
+                                style="@style/MM.Text.RowTitle"
+                                android:textSize="12sp"
+                                tools:text="15" />
+                        </LinearLayout>
+
+                        <LinearLayout style="@style/MM.Heat.Day">
+
+                            <TextView
+                                style="@style/MM.Text.RowSubtitle"
+                                android:text="Thu"
+                                android:textSize="11sp" />
+
+                            <TextView
+                                style="@style/MM.Text.RowTitle"
+                                android:textSize="12sp"
+                                tools:textColor="@color/mm_primary"
+                                tools:text="16" />
+                        </LinearLayout>
+
+                        <LinearLayout style="@style/MM.Heat.Day">
+
+                            <TextView
+                                style="@style/MM.Text.RowSubtitle"
+                                android:text="Fri"
+                                android:textSize="11sp" />
+
+                            <TextView
+                                style="@style/MM.Text.RowTitle"
+                                android:textSize="12sp"
+                                tools:text="17" />
+                        </LinearLayout>
+
+                        <LinearLayout style="@style/MM.Heat.Day">
+
+                            <TextView
+                                style="@style/MM.Text.RowSubtitle"
+                                android:text="Sat"
+                                android:textSize="11sp" />
+
+                            <TextView
+                                style="@style/MM.Text.RowTitle"
+                                android:textSize="12sp"
+                                tools:text="18" />
+                        </LinearLayout>
+
+                        <LinearLayout style="@style/MM.Heat.Day">
+
+                            <TextView
+                                style="@style/MM.Text.RowSubtitle"
+                                android:text="Sun"
+                                android:textSize="11sp" />
+
+                            <TextView
+                                style="@style/MM.Text.RowTitle"
+                                android:textSize="12sp"
+                                tools:text="19" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/row_heat_09"
+                        style="@style/MM.Heat.Row">
+
+                        <TextView
+                            style="@style/MM.Heat.Time"
+                            android:text="09:00" />
+
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_1" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_0" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_1" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_0" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_1" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_all" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_3" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/row_heat_10"
+                        style="@style/MM.Heat.Row">
+
+                        <TextView
+                            style="@style/MM.Heat.Time"
+                            android:text="10:00" />
+
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_0" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_1" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_0" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_1" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_0" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_all" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_1" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/row_heat_11"
+                        style="@style/MM.Heat.Row">
+
+                        <TextView
+                            style="@style/MM.Heat.Time"
+                            android:text="11:00" />
+
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_1" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_0" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_1" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_0" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_1" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_4" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_4" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/row_heat_12"
+                        style="@style/MM.Heat.Row">
+
+                        <TextView
+                            style="@style/MM.Heat.Time"
+                            android:text="12:00" />
+
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_0" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_1" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_0" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_1" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_0" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_2" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_2" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/row_heat_13"
+                        style="@style/MM.Heat.Row">
+
+                        <TextView
+                            style="@style/MM.Heat.Time"
+                            android:text="13:00" />
+
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_1" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_0" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_1" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_0" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_1" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_4" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_all" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/row_heat_14"
+                        style="@style/MM.Heat.Row">
+
+                        <TextView
+                            style="@style/MM.Heat.Time"
+                            android:text="14:00" />
+
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_0" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_1" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_0" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_1" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_0" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_3" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_3" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/row_heat_15"
+                        style="@style/MM.Heat.Row">
+
+                        <TextView
+                            style="@style/MM.Heat.Time"
+                            android:text="15:00" />
+
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_0" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_0" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_0" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_0" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_0" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_1" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_1" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/row_heat_16"
+                        style="@style/MM.Heat.Row">
+
+                        <TextView
+                            style="@style/MM.Heat.Time"
+                            android:text="16:00" />
+
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_3" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_3" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_3" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_all" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_3" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_4" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_4" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/row_heat_17"
+                        style="@style/MM.Heat.Row">
+
+                        <TextView
+                            style="@style/MM.Heat.Time"
+                            android:text="17:00" />
+
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_1" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_1" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_1" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_all" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_1" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_2" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_2" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/row_heat_18"
+                        style="@style/MM.Heat.Row">
+
+                        <TextView
+                            style="@style/MM.Heat.Time"
+                            android:text="18:00" />
+
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_4" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_4" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_4" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_4" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_4" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_4" />
+                        <View style="@style/MM.Heat.Cell" tools:backgroundTint="@color/mm_heat_4" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- ===== Bottom action bar ===== -->
+    <View style="@style/MM.Divider" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/mm_surface"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="12dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button_edit_free_times"
+            style="@style/MM.Button.Primary"
+            android:text="Edit my free times"
+            app:icon="@drawable/ic_calendar_button"
+            app:iconGravity="textStart"
+            app:iconSize="18dp"
+            app:iconTint="@android:color/white" />
+    </FrameLayout>
+</LinearLayout>

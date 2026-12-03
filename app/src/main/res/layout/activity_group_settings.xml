@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- res/layout/ : 06 Group settings (roles, permissions, invite code).
+     Layout only. Sample text uses tools: so it shows in the preview but not in the app. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/mm_background"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <!-- ===== Top app bar ===== -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/mm_surface"
+        app:navigationContentDescription="Back"
+        app:navigationIcon="@drawable/round_arrow_back_ios_new_24"
+        app:subtitleTextAppearance="@style/TextAppearance.MM.ToolbarSubtitle"
+        app:titleTextAppearance="@style/TextAppearance.MM.ToolbarTitle"
+        tools:subtitle="Class 12A"
+        app:title="Group settings" />
+
+    <View style="@style/MM.Divider" />
+
+    <!-- ===== Scrollable content ===== -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll_content"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Group summary -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/MM.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:contentPadding="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tile_group"
+                        style="@style/MM.Avatar"
+                        android:layout_width="52dp"
+                        android:layout_height="52dp"
+                        android:background="@drawable/bg_rounded_12"
+                        android:backgroundTint="@color/mm_avatar_indigo"
+                        android:textSize="20sp"
+                        tools:text="12A" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/text_group_name"
+                            style="@style/MM.Text.CardTitle"
+                            android:textSize="17sp"
+                            tools:text="Class 12A" />
+
+                        <TextView
+                            android:id="@+id/text_group_summary"
+                            style="@style/MM.Text.RowSubtitle"
+                            android:layout_marginTop="2dp"
+                            android:textSize="13sp"
+                            tools:text="32 members · Owner: Mr. Hadi" />
+                    </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/button_edit_group"
+                        style="@style/MM.Button.Outlined"
+                        android:text="Edit" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                style="@style/MM.Text.SectionLabel"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="10dp"
+                android:text="Roles" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_roles"
+                style="@style/MM.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/recycler_roles"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:nestedScrollingEnabled="false"
+                        android:overScrollMode="never"
+                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                        tools:itemCount="3"
+                        tools:listitem="@layout/element_role_member" />
+
+                    <!-- Disabled for everyone except the owner -->
+                    <LinearLayout
+                        android:id="@+id/row_add_admin"
+                        style="@style/MM.Row">
+
+                        <ImageView
+                            android:layout_width="34dp"
+                            android:layout_height="34dp"
+                            android:layout_marginEnd="12dp"
+                            android:background="@drawable/bg_avatar_circle"
+                            android:backgroundTint="@color/mm_heat_0"
+                            android:importantForAccessibility="no"
+                            android:padding="8dp"
+                            android:src="@drawable/ic_lock" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/MM.Text.RowTitle"
+                                android:text="Add admin"
+                                android:textColor="@color/mm_text_muted" />
+
+                            <TextView
+                                style="@style/MM.Text.RowSubtitle"
+                                android:layout_marginTop="2dp"
+                                android:text="Only the owner can change admins"
+                                android:textColor="@color/mm_text_muted"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                style="@style/MM.Text.SectionLabel"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="10dp"
+                android:text="Permissions" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_permissions"
+                style="@style/MM.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        style="@style/MM.Row">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/MM.Text.RowTitle"
+                                android:text="Admins can create activities" />
+                        </LinearLayout>
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/switch_admins_create"
+                            style="@style/MM.Switch"
+                            android:checked="true"
+                            android:contentDescription="Admins can create activities" />
+                    </LinearLayout>
+
+                    <View style="@style/MM.Divider.Inset" />
+
+                    <LinearLayout
+                        style="@style/MM.Row">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/MM.Text.RowTitle"
+                                android:text="Members can invite others" />
+                        </LinearLayout>
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/switch_members_invite"
+                            style="@style/MM.Switch"
+                            android:checked="false"
+                            android:contentDescription="Members can invite others" />
+                    </LinearLayout>
+
+                    <View style="@style/MM.Divider.Inset" />
+
+                    <LinearLayout
+                        style="@style/MM.Row">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/MM.Text.RowTitle"
+                                android:text="New members need approval" />
+                        </LinearLayout>
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/switch_need_approval"
+                            style="@style/MM.Switch"
+                            android:checked="true"
+                            android:contentDescription="New members need approval" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                style="@style/MM.Text.SectionLabel"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="10dp"
+                android:text="Invite &amp; notifications" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_invite"
+                style="@style/MM.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        style="@style/MM.Row">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/MM.Text.RowTitle"
+                                android:text="Invite code" />
+
+                            <TextView
+                                android:id="@+id/text_invite_code"
+                                style="@style/MM.Text.RowSubtitle"
+                                android:layout_marginTop="2dp"
+                                android:textSize="13sp"
+                                tools:text="X7K-Q2M" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/button_reset_code"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="?attr/selectableItemBackground"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:paddingStart="8dp"
+                            android:paddingTop="8dp"
+                            android:paddingBottom="8dp"
+                            android:text="Reset"
+                            android:textColor="@color/mm_primary"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <View style="@style/MM.Divider.Inset" />
+
+                    <LinearLayout
+                        style="@style/MM.Row">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/MM.Text.RowTitle"
+                                android:text="Mute this group" />
+                        </LinearLayout>
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/switch_mute_group"
+                            style="@style/MM.Switch"
+                            android:checked="false"
+                            android:contentDescription="Mute this group" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Leave group -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_leave_group"
+                style="@style/MM.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:clickable="true"
+                android:focusable="true"
+                app:contentPadding="14dp">
+
+                <TextView
+                    style="@style/MM.Text.RowTitle"
+                    android:drawablePadding="10dp"
+                    android:gravity="center_vertical"
+                    android:text="Leave group"
+                    android:textColor="@color/mm_danger"
+                    app:drawableStartCompat="@drawable/ic_logout" />
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

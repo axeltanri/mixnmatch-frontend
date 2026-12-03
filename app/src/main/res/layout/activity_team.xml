@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- res/layout/ : Team activity screen (a student's own team inside a class).
+     Layout only. Sample text uses tools: so it shows in the preview but not in the app. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/mm_background"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <!-- ===== Top app bar: back, subject + class, "Teams final" chip ===== -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/mm_surface"
+        app:navigationContentDescription="Back"
+        app:navigationIcon="@drawable/round_arrow_back_ios_new_24"
+        app:subtitleTextAppearance="@style/TextAppearance.MM.ToolbarSubtitle"
+        app:titleTextAppearance="@style/TextAppearance.MM.ToolbarTitle"
+        tools:subtitle="Class 12A · 5 teams"
+        tools:title="Physics">
+
+        <!-- A child view of a Toolbar with layout_gravity="end" sits on the right -->
+        <TextView
+            android:id="@+id/chip_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end|center_vertical"
+            android:layout_marginEnd="16dp"
+            android:background="@drawable/bg_pill"
+            android:backgroundTint="@color/mm_success_soft"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="4dp"
+            android:textColor="@color/mm_green"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            tools:text="Teams final" />
+    </com.google.android.material.appbar.MaterialToolbar>
+
+    <View style="@style/MM.Divider" />
+
+    <!-- ===== Scrollable content ===== -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll_content"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- ===== Hero card: Your team ===== -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_your_team"
+                style="@style/MM.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/mm_primary"
+                app:cardCornerRadius="20dp"
+                app:contentPadding="20dp"
+                app:strokeWidth="0dp">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:id="@+id/label_your_team"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:letterSpacing="0.08"
+                        android:text="Your team"
+                        android:textAllCaps="true"
+                        android:textColor="@color/mm_on_primary_muted"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/text_team_name"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:textColor="@android:color/white"
+                        android:textSize="30sp"
+                        android:textStyle="bold"
+                        app:layout_constraintEnd_toStartOf="@id/avatar_stack"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/label_your_team"
+                        tools:text="Team 3" />
+
+                    <!-- Overlapping avatars. Each one after the first has a -8dp start
+                         margin (from MM.Avatar.Stack), so later ones draw on top. -->
+                    <LinearLayout
+                        android:id="@+id/avatar_stack"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:paddingStart="8dp"
+                        app:layout_constraintBottom_toBottomOf="@id/text_team_name"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="@id/label_your_team">
+
+                        <TextView
+                            style="@style/MM.Avatar.Stack"
+                            android:backgroundTint="@color/mm_avatar_indigo"
+                            tools:text="RP" />
+
+                        <TextView
+                            style="@style/MM.Avatar.Stack"
+                            android:backgroundTint="@color/mm_avatar_sky"
+                            tools:text="BS" />
+
+                        <TextView
+                            style="@style/MM.Avatar.Stack"
+                            android:backgroundTint="@color/mm_avatar_pink"
+                            tools:text="CL" />
+
+                        <TextView
+                            style="@style/MM.Avatar.Stack"
+                            android:backgroundTint="@color/mm_avatar_teal"
+                            tools:text="DP" />
+
+                        <TextView
+                            style="@style/MM.Avatar.Stack"
+                            android:backgroundTint="@color/mm_avatar_amber"
+                            tools:text="EW" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/text_team_members_summary"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:textColor="@color/mm_on_primary_muted"
+                        android:textSize="14sp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/text_team_name"
+                        tools:text="5 members · Rina, Budi, Citra, Dimas and Eka" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ===== Two action cards: Team chat / Find a time ===== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/card_team_chat"
+                    style="@style/MM.Card.Action"
+                    android:layout_marginEnd="6dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <ImageView
+                            style="@style/MM.IconTile"
+                            android:src="@drawable/ic_chat_bubble" />
+
+                        <TextView
+                            style="@style/MM.Text.CardTitle"
+                            android:layout_marginTop="14dp"
+                            android:text="Team chat" />
+
+                        <TextView
+                            android:id="@+id/text_chat_unread"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textColor="@color/mm_primary"
+                            android:textSize="14sp"
+                            tools:text="3 new messages" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/card_find_time"
+                    style="@style/MM.Card.Action"
+                    android:layout_marginStart="6dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <ImageView
+                            style="@style/MM.IconTile"
+                            android:src="@drawable/ic_calendar" />
+
+                        <TextView
+                            style="@style/MM.Text.CardTitle"
+                            android:layout_marginTop="14dp"
+                            android:text="Find a time" />
+
+                        <TextView
+                            android:id="@+id/text_times_shared"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textColor="@color/mm_text_secondary"
+                            android:textSize="14sp"
+                            tools:text="4 of 5 shared" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <!-- ===== Next meetup (green) ===== -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_next_meetup"
+                style="@style/MM.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:cardBackgroundColor="@color/mm_success_soft"
+                app:contentPadding="16dp"
+                app:strokeColor="@color/mm_success_border">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        style="@style/MM.IconTile"
+                        android:backgroundTint="@color/mm_surface"
+                        android:src="@drawable/ic_clock" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Next meetup"
+                            android:textColor="@color/mm_green"
+                            android:textSize="13sp"
+                            android:fontFamily="sans-serif-medium" />
+
+                        <TextView
+                            android:id="@+id/text_meetup_time"
+                            style="@style/MM.Text.CardTitle"
+                            android:layout_marginTop="2dp"
+                            tools:text="Thu, 16 Oct · 16:00 – 18:00" />
+
+                        <TextView
+                            android:id="@+id/text_meetup_note"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textColor="@color/mm_text_secondary"
+                            android:textSize="14sp"
+                            tools:text="Everyone is free · shared in chat" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ===== Members ===== -->
+            <TextView
+                android:id="@+id/label_members"
+                style="@style/MM.Text.SectionLabel"
+                android:layout_marginStart="4dp"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="10dp"
+                tools:text="Members · 5" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/MM.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <!-- Rows come from item_team_member.xml through a RecyclerView adapter.
+                     nestedScrollingEnabled=false lets the outer NestedScrollView do the scrolling. -->
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recycler_members"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"
+                    android:overScrollMode="never"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    tools:itemCount="5"
+                    tools:listitem="@layout/element_team_member" />
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>
+

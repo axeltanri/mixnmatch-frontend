@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- res/layout/ : one "everyone is free" time inside the green card on Find a time -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="8dp"
+    android:background="@drawable/bg_rounded_10"
+    android:backgroundTint="@color/mm_surface"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="12dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="10dp"
+    android:paddingBottom="8dp">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="8dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/text_slot_date"
+            style="@style/MM.Text.RowTitle"
+            android:textSize="14sp"
+            tools:text="Thu, 16 Oct" />
+
+        <TextView
+            android:id="@+id/text_slot_time"
+            style="@style/MM.Text.RowSubtitle"
+            android:textSize="13sp"
+            tools:text="16:00 – 18:00 · 2 h" />
+    </LinearLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/button_share_to_chat"
+        style="@style/MM.Button.Soft"
+        android:text="Share to chat" />
+</LinearLayout>

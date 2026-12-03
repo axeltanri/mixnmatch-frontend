@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- res/layout/ : one row in the Members list.
+     Optional parts (subtitle, "You" badge, divider) are shown/hidden by the adapter:
+     - text_member_status: "You" (grey) or "Has not shared free times yet" (mm_orange)
+     - badge_you: only on the current user's row
+     - divider: hide on the last row -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="14dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:minHeight="72dp"
+        android:orientation="horizontal"
+        android:paddingVertical="12dp">
+
+        <TextView
+            android:id="@+id/avatar"
+            style="@style/MM.Avatar"
+            android:backgroundTint="@color/mm_avatar_indigo"
+            tools:text="RP" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/text_member_name"
+                style="@style/MM.Text.RowTitle"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textSize="16sp"
+                tools:text="Rina Putri" />
+
+            <TextView
+                android:id="@+id/text_member_status"
+                style="@style/MM.Text.RowSubtitle"
+                android:layout_marginTop="2dp"
+                android:textSize="14sp"
+                android:visibility="gone"
+                tools:text="You"
+                tools:visibility="visible" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/badge_you"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_pill"
+            android:backgroundTint="@color/mm_primary_soft"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="3dp"
+            android:text="You"
+            android:textColor="@color/mm_primary"
+            android:textSize="12sp"
+            android:fontFamily="sans-serif-medium"
+            android:visibility="gone"
+            tools:visibility="visible" />
+    </LinearLayout>
+
+    <View
+        android:id="@+id/divider"
+        style="@style/MM.Divider" />
+</LinearLayout>
+

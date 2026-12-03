@@ -1,57 +1,27 @@
-<com.google.android.material.card.MaterialCardView android:id="@+id/navHeader"
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+<!-- res/layout/ : Activities / Members segmented control on the Group page -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/navHeader"
     android:layout_width="match_parent"
-    android:layout_height="42dp"
-    app:strokeWidth="0dp"
-    app:cardCornerRadius="10dp"
-    app:cardBackgroundColor="#E9EDF3"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_segment_track"
+    android:orientation="horizontal"
     android:padding="4dp"
     tools:showIn="@layout/activity_group_activity">
 
+    <TextView
+        android:id="@+id/tab_activities"
+        style="@style/MM.Text.Segment"
+        android:background="@drawable/bg_segment_selected"
+        android:text="Activities"
+        android:textColor="@color/mm_text_primary"
+        android:textStyle="bold" />
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="horizontal"
-        android:weightSum="2">
-
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:layout_margin="4dp"
-            android:layout_gravity="center"
-            android:elevation="8dp"
-            app:strokeWidth="0dp"
-            app:cardBackgroundColor="#FFFFFF">
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Activities"
-                android:textStyle="bold"
-                android:layout_gravity="center"
-                android:textAlignment="center"/>
-        </com.google.android.material.card.MaterialCardView>
-
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:layout_margin="4dp"
-            android:layout_gravity="center"
-            android:elevation="8dp"
-            app:strokeWidth="0dp"
-            app:cardBackgroundColor="#E9EDF3">
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Member (32)"
-                android:textStyle="bold"
-                android:textColor="#475569"
-                android:layout_gravity="center"
-                android:textAlignment="center"/>
-        </com.google.android.material.card.MaterialCardView>
-    </LinearLayout>
-</com.google.android.material.card.MaterialCardView>
+    <TextView
+        android:id="@+id/tab_members"
+        style="@style/MM.Text.Segment"
+        android:background="?attr/selectableItemBackground"
+        tools:text="Members (32)" />
+</LinearLayout>

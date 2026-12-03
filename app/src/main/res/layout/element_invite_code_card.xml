@@ -1,91 +1,52 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- res/layout/ : invite code card on the Group page -->
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:layout_marginVertical="15dp"
-    app:contentPadding="15dp"
-    app:cardBackgroundColor="@color/white"
-    app:strokeColor="#E2E8F0"
+    style="@style/MM.Card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="14dp"
+    app:contentPadding="14dp"
     tools:showIn="@layout/activity_group_activity">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:weightSum="3">
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
 
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            app:contentPadding="5dp"
-            app:cardBackgroundColor="#EEF2FF"
-            app:strokeWidth="0dp">
-            <ImageView
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:src="@drawable/baseline_link_24"
-                app:tint="#4F46E5"/>
-        </com.google.android.material.card.MaterialCardView>
+        <ImageView
+            style="@style/MM.IconTile"
+            android:padding="10dp"
+            android:src="@drawable/ic_link" />
 
         <LinearLayout
-            android:layout_width="180dp"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:layout_marginHorizontal="8dp">
+            android:layout_marginHorizontal="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
 
             <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textSize="@dimen/caption_TextSize"
-                android:text="Invite Code"/>
+                style="@style/MM.Text.RowSubtitle"
+                android:text="Invite code" />
 
             <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textSize="@dimen/subHeader_TextSize"
-                android:textStyle="bold"
-                android:text="ABC-101"/>
+                android:id="@+id/text_invite_code"
+                style="@style/MM.Text.CardTitle"
+                android:letterSpacing="0.04"
+                android:textSize="17sp"
+                tools:text="X7K-Q2M" />
         </LinearLayout>
 
-
-
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="85dp"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            app:cardBackgroundColor="#EEF2FF"
-            app:strokeWidth="0dp"
-            app:contentPaddingTop="7dp"
-            app:contentPaddingBottom="7dp"
-            app:contentPaddingLeft="10dp"
-            app:contentPaddingRight="10dp">
-
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
-
-                <ImageView
-                    android:layout_width="16dp"
-                    android:layout_height="16dp"
-                    android:layout_marginHorizontal="3dp"
-                    android:src="@drawable/baseline_ios_share_24"
-                    app:tint="#4F46E5"/>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Share"
-                    android:textColor="#4F46E5"/>
-            </LinearLayout>
-
-
-        </com.google.android.material.card.MaterialCardView>
-
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button_share_code"
+            style="@style/MM.Button.Soft"
+            android:text="Share"
+            app:icon="@drawable/ic_share"
+            app:iconGravity="textStart"
+            app:iconSize="16dp"
+            app:iconTint="@color/mm_primary" />
     </LinearLayout>
-
-
 </com.google.android.material.card.MaterialCardView>

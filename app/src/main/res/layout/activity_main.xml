@@ -1,77 +1,141 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- res/layout/ : 01 Home (your groups).
+     Layout only. Sample text uses tools: so it shows in the preview but not in the app. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MainActivity"
+    android:background="@color/mm_background"
+    android:fitsSystemWindows="true"
     android:orientation="vertical"
-    android:padding="30dp">
+    tools:context=".MainActivity">
 
-    <TextView
-        android:id="@+id/userGreetings"
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll_content"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Good morning, Rina"
-        android:textSize="@dimen/caption_TextSize"/>
-    <TextView
-        android:id="@+id/mainHeader"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Your Groups"
-        android:textStyle="bold"
-        android:textSize="@dimen/header_TextSize"/>
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
-    <include
-        android:id="@+id/searchBar"
-        layout="@layout/element_search"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:orientation="horizontal">
-        <Button
-            android:id="@+id/createGroupBtn"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:backgroundTint="#4F46E5"
-            app:icon="@drawable/baseline_add_24"
-            android:paddingHorizontal="30dp"
-            android:text="Create Group"
-            />
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="16dp">
 
-        <Space
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_weight="1"/>
+            <!-- Greeting and avatar -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-        <Button
-            android:id="@+id/joinCodeGroupBtn"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:backgroundTint="@color/white"
-            app:icon="@drawable/baseline_link_24"
-            app:iconTint="@color/black"
-            android:textColor="@color/black"
-            android:text="Join with code"
-            />
-    </LinearLayout>
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
 
-    <TextView
+                    <TextView
+                        android:id="@+id/userGreetings"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/mm_text_secondary"
+                        android:textSize="@dimen/caption_TextSize"
+                        tools:text="Good morning, Rina" />
+
+                    <TextView
+                        android:id="@+id/mainHeader"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Your groups"
+                        android:textColor="@color/mm_text_primary"
+                        android:textSize="28sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/userAvatar"
+                    style="@style/MM.Avatar"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:backgroundTint="@color/mm_avatar_indigo"
+                    tools:text="RP" />
+            </LinearLayout>
+
+            <include
+                android:id="@+id/searchBar"
+                layout="@layout/element_search"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" />
+
+            <!-- Create / join -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/createGroupBtn"
+                    style="@style/MM.Button.Primary"
+                    android:layout_width="0dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:text="Create group"
+                    app:icon="@drawable/ic_plus_button"
+                    app:iconGravity="textStart"
+                    app:iconSize="18dp"
+                    app:iconTint="@android:color/white" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/joinCodeGroupBtn"
+                    style="@style/MM.Button.Secondary"
+                    android:layout_width="0dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:text="Join with code"
+                    app:icon="@drawable/ic_link_dark"
+                    app:iconGravity="textStart"
+                    app:iconSize="18dp"
+                    app:iconTint="@color/mm_text_primary" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/groupCount"
+                style="@style/MM.Text.SectionLabel"
+                android:layout_marginTop="20dp"
+                tools:text="Your groups · 4" />
+
+            <!-- Cards come from element_groupcard.xml -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/groupList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:nestedScrollingEnabled="false"
+                android:overScrollMode="never"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:itemCount="4"
+                tools:listitem="@layout/element_groupcard" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <View style="@style/MM.Divider" />
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginVertical="10dp"
-        android:text="Your Groups . 4" />
-
-    <include
-        android:id="@+id/groupCard"
-        layout="@layout/element_groupcard"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
-
-
+        android:background="@color/mm_surface"
+        app:itemActiveIndicatorStyle="@null"
+        app:itemIconTint="@color/tab_item"
+        app:itemTextColor="@color/tab_item"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/menu_main_tabs" />
 </LinearLayout>

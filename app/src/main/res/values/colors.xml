@@ -19,4 +19,29 @@
     <color name="mm_avatar_pink">#EC4899</color>
     <color name="mm_avatar_violet">#8B5CF6</color>
     <color name="mm_avatar_green">#10B981</color>
+
+    <color name="mm_primary_soft">#EEF2FF</color>          <!-- icon tiles, "You" badge -->
+    <color name="mm_on_primary_muted">#C7D2FE</color>      <!-- secondary text on the indigo card -->
+    <color name="mm_success_soft">#E3FAE9</color>          <!-- Next meetup card, "Teams final" chip -->
+    <color name="mm_success_border">#BBF7D0</color>
+
+    <color name="mm_avatar_indigo">#6366F1</color>
+    <color name="mm_avatar_sky">#0EA5E9</color>
+
+    <color name="mm_danger">#DC2626</color>                <!-- Leave group -->
+    <color name="mm_radio_off">#CBD5E1</color>
+    <color name="mm_avatar_red">#EF4444</color>
+
+    <!-- Availability heatmap: nobody (0) to everyone (all) -->
+    <color name="mm_heat_0">#F1F5F9</color>
+    <color name="mm_heat_1">#E0E7FF</color>
+    <color name="mm_heat_2">#C7D2FE</color>
+    <color name="mm_heat_3">#A5B4FC</color>
+    <color name="mm_heat_4">#818CF8</color>
+    <color name="mm_heat_all">#16A34A</color>
+
+    <!-- Picking open / deadline -->
+    <color name="mm_warning_soft">#FEF3C7</color>
+    <color name="mm_warning_title">#78350F</color>
+    <color name="mm_warning_body">#92400E</color>
 </resources>

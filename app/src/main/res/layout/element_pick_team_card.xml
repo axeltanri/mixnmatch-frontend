@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- res/layout/ : one team on the Pick a team page.
+     Adapter:
+       badge_slots   "2 open" = mm_success_soft / mm_green, "Full" = mm_heat_0 / mm_text_secondary
+       avatar_1..4   hide the ones you do not need; text_more_members shows the rest ("+4")
+       button_join   for a full team set isEnabled = false and text "Full" (colors follow) -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/MM.Card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="10dp"
+    app:contentPadding="14dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/text_team_name"
+                style="@style/MM.Text.CardTitle"
+                tools:text="Team 2" />
+
+            <TextView
+                android:id="@+id/badge_slots"
+                style="@style/MM.Badge"
+                android:layout_marginStart="8dp"
+                tools:backgroundTint="@color/mm_success_soft"
+                tools:text="2 open"
+                tools:textColor="@color/mm_green" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/text_team_count"
+                style="@style/MM.Text.RowSubtitle"
+                android:textSize="14sp"
+                tools:text="6 / 8" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/avatar_stack"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/avatar_1"
+                    style="@style/MM.Avatar.Small.Team"
+                    android:layout_marginStart="0dp"
+                    tools:backgroundTint="@color/mm_avatar_red"
+                    tools:text="GH" />
+
+                <TextView
+                    android:id="@+id/avatar_2"
+                    style="@style/MM.Avatar.Small.Team"
+                    tools:backgroundTint="@color/mm_avatar_pink"
+                    tools:text="IK" />
+
+                <TextView
+                    android:id="@+id/avatar_3"
+                    style="@style/MM.Avatar.Small.Team"
+                    tools:backgroundTint="@color/mm_avatar_indigo"
+                    tools:text="JL" />
+
+                <TextView
+                    android:id="@+id/avatar_4"
+                    style="@style/MM.Avatar.Small.Team"
+                    tools:backgroundTint="@color/mm_avatar_green"
+                    tools:text="MN" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/text_more_members"
+                style="@style/MM.Text.RowSubtitle"
+                android:layout_marginStart="6dp"
+                android:textSize="13sp"
+                tools:text="+2" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/button_join"
+                style="@style/MM.Button.Join"
+                android:text="Join" />
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
