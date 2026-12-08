@@ -4,9 +4,9 @@ import java.time.LocalDate
 import java.util.UUID
 
 data class UserModel(
-    private val id: UUID,
-    private val name: String,
-    private val email: String,
-    private val avatarUrl: String,
-    private val createdAt: LocalDate
+    val id: UUID,
+    val name: String,
+    val email: String,
+    val avatarUrl: String,
+    val createdAt: LocalDate
 )

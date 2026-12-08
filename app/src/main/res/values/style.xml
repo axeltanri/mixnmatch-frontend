@@ -319,4 +319,43 @@
         <item name="android:textColor">@color/join_button_text</item>
         <item name="backgroundTint">@color/join_button_bg</item>
     </style>
+    <!-- ===== Auth: text fields ===== -->
+    <style name="MM.Input" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">6dp</item>
+        <item name="hintEnabled">false</item>
+        <item name="boxBackgroundColor">@color/mm_surface</item>
+        <item name="boxStrokeColor">@color/input_stroke</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">1.5dp</item>
+        <item name="boxCornerRadiusTopStart">10dp</item>
+        <item name="boxCornerRadiusTopEnd">10dp</item>
+        <item name="boxCornerRadiusBottomStart">10dp</item>
+        <item name="boxCornerRadiusBottomEnd">10dp</item>
+        <item name="startIconTint">@color/mm_text_muted</item>
+        <item name="endIconTint">@color/mm_text_muted</item>
+    </style>
+    <style name="MM.Input.Text">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/mm_text_primary</item>
+        <item name="android:textColorHint">@color/mm_text_muted</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+    <style name="MM.Text.FieldLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/mm_text_secondary</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+    <style name="MM.Strength">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">4dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginStart">4dp</item>
+        <item name="android:background">@drawable/bg_heat_cell</item>
+        <item name="android:backgroundTint">@color/mm_heat_0</item>
+    </style>
 </resources>

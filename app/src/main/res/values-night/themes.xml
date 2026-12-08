@@ -6,4 +6,6 @@
 
         <item name="android:fontFamily">@font/inter_18pt_regular</item>
     </style>
+
+
 </resources>

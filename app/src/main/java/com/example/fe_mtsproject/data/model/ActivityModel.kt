@@ -4,12 +4,12 @@ import java.time.LocalDate
 import java.util.UUID
 
 data class ActivityModel(
-    private val id: UUID,
-    private val groupId: UUID,
-    private val createdBy: UUID,
-    private val name: String,
-    private val joinMode: String,
-    private val status: String,
-    private val pickDeadLine: LocalDate,
-    private val randomizedAfterDeadline: Boolean,
+    val id: UUID,
+    val groupId: UUID,
+    val createdBy: UUID,
+    val name: String,
+    val joinMode: String,
+    val status: String,
+    val pickDeadLine: LocalDate,
+    val randomizedAfterDeadline: Boolean,
 )

@@ -27,6 +27,7 @@
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:textSize="18sp"
+            android:backgroundTint="@color/mm_avatar_indigo"
             tools:backgroundTint="@color/mm_avatar_indigo"
             tools:text="12A" />
 
@@ -55,6 +56,8 @@
                     android:id="@+id/badge_role"
                     style="@style/MM.Badge"
                     android:layout_marginStart="8dp"
+                    android:backgroundTint="@color/mm_heat_0"
+                    android:textColor="@color/mm_text_secondary"
                     tools:backgroundTint="@color/mm_success_soft"
                     tools:text="Admin"
                     tools:textColor="@color/mm_green" />

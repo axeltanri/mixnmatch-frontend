@@ -1,11 +1,12 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
-    <style name="Base.Theme.FEMTSProject" parent="Theme.Material3.DayNight">
+    <style name="Base.Theme.FEMTSProject" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Customize your light theme here. -->
     </style>
 
     <style name="Theme.FEMTSProject" parent="Base.Theme.FEMTSProject">
         <item name="android:windowBackground">#F8FAFC</item>
+        <item name="android:windowLightStatusBar">true</item>
         <item name="android:fontFamily">@font/inter_18pt_regular</item>
     </style>
 </resources>

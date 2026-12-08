@@ -10,7 +10,7 @@
     android:background="@color/mm_background"
     android:fitsSystemWindows="true"
     android:orientation="vertical"
-    tools:context=".MainActivity">
+    tools:context=".data.ui.Groups.MainActivity">
 
     <androidx.core.widget.NestedScrollView
         android:id="@+id/scroll_content"

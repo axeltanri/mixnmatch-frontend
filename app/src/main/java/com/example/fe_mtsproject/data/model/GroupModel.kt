@@ -4,11 +4,13 @@ import java.time.LocalDate
 import java.util.UUID
 
 data class GroupModel(
-    private val id: UUID,
-    private val name: String,
-    private val inviteCode: String,
-    private val requireApproval: Boolean,
-    private val membersCanInvite: Boolean,
-    private val adminsCanCreateActivities: Boolean,
-    private val createdAt: LocalDate
+    val id: UUID,
+    val name: String,
+    val inviteCode: String,
+    val requireApproval: Boolean,
+    val membersCanInvite: Boolean,
+    val adminsCanCreateActivities: Boolean,
+    val createdAt: LocalDate
+
+
 )
