@@ -12,7 +12,9 @@ object ApiClient {
             .addConverterFactory(GsonConverterFactory.create())
             .build()
     }
-
+    val auth: AuthApiService by lazy{
+        retrofit.create(AuthApiService::class.java)
+    }
     val users: UserApiService by lazy{
         retrofit.create(UserApiService::class.java)
     }

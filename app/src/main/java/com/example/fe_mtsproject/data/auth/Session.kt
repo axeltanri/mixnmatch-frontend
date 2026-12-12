@@ -1,4 +1,4 @@
-package com.example.fe_mtsproject.data
+package com.example.fe_mtsproject.data.auth
 
 import android.content.Context
 import java.util.UUID
