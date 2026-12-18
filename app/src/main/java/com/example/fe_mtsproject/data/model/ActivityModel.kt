@@ -1,6 +1,5 @@
 package com.example.fe_mtsproject.data.model
 
-import java.time.LocalDate
 import java.util.UUID
 
 data class ActivityModel(
@@ -10,6 +9,6 @@ data class ActivityModel(
     val name: String,
     val joinMode: String,
     val status: String,
-    val pickDeadLine: LocalDate,
+    val pickDeadLine: String,
     val randomizedAfterDeadline: Boolean,
 )

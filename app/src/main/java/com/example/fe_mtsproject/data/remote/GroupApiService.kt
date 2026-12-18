@@ -1,5 +1,6 @@
 package com.example.fe_mtsproject.data.remote
 
+import com.example.fe_mtsproject.data.model.CreateGroupRequest
 import com.example.fe_mtsproject.data.model.GroupModel
 import retrofit2.http.Body
 import retrofit2.http.DELETE
@@ -16,11 +17,11 @@ interface GroupApiService {
     suspend fun getGroupById(@Path("id") id: String): GroupModel
 
     @POST("groups")
-    suspend fun createGroup(@Body group: GroupModel): GroupModel
+    suspend fun createGroup(@Body body: CreateGroupRequest): GroupModel
 
     @PATCH("groups/{id}")
-    suspend fun updateGroup(@Path("id") id: String, group: GroupModel): GroupModel
+    suspend fun updateGroup(@Path("id") id: String, @Body group: GroupModel): GroupModel
 
     @DELETE("groups/{id}")
-    suspend fun deleteGroup(@Path("id") id: String): GroupModel
+    suspend fun deleteGroup(@Path("id") id: String)
 }

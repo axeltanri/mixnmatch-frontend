@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- res/layout/ : Create group. Not in Figma; built from the Sign up and Group settings styles. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/mm_background"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    tools:context=".ui.Groups.CreateGroupActivity">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/mm_surface"
+        app:navigationContentDescription="Back"
+        app:navigationIcon="@drawable/round_arrow_back_ios_new_24"
+        app:title="New group"
+        app:titleTextAppearance="@style/TextAppearance.MM.ToolbarTitle" />
+
+    <View style="@style/MM.Divider" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                style="@style/MM.Text.FieldLabel"
+                android:labelFor="@id/input_group_name"
+                android:text="Group name" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/layout_group_name"
+                style="@style/MM.Input"
+                app:counterEnabled="true"
+                app:counterMaxLength="150"
+                app:startIconDrawable="@drawable/ic_logo_users">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/input_group_name"
+                    style="@style/MM.Input.Text"
+                    android:hint="e.g. Class 12A"
+                    android:imeOptions="actionDone"
+                    android:inputType="textCapWords"
+                    android:maxLength="150" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                style="@style/MM.Text.SectionLabel"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="10dp"
+                android:text="Permissions" />
+
+            <!-- Defaults match what the backend uses when a value isn't sent -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/MM.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout style="@style/MM.Row">
+
+                        <TextView
+                            style="@style/MM.Text.RowTitle"
+                            android:layout_width="0dp"
+                            android:layout_marginEnd="12dp"
+                            android:layout_weight="1"
+                            android:text="Admins can create activities" />
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/switch_admins_create"
+                            style="@style/MM.Switch"
+                            android:checked="true"
+                            android:contentDescription="Admins can create activities" />
+                    </LinearLayout>
+
+                    <View style="@style/MM.Divider.Inset" />
+
+                    <LinearLayout style="@style/MM.Row">
+
+                        <TextView
+                            style="@style/MM.Text.RowTitle"
+                            android:layout_width="0dp"
+                            android:layout_marginEnd="12dp"
+                            android:layout_weight="1"
+                            android:text="Members can invite others" />
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/switch_members_invite"
+                            style="@style/MM.Switch"
+                            android:checked="true"
+                            android:contentDescription="Members can invite others" />
+                    </LinearLayout>
+
+                    <View style="@style/MM.Divider.Inset" />
+
+                    <LinearLayout style="@style/MM.Row">
+
+                        <TextView
+                            style="@style/MM.Text.RowTitle"
+                            android:layout_width="0dp"
+                            android:layout_marginEnd="12dp"
+                            android:layout_weight="1"
+                            android:text="New members need approval" />
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/switch_need_approval"
+                            style="@style/MM.Switch"
+                            android:checked="false"
+                            android:contentDescription="New members need approval" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="You'll be the owner. An invite code is made for you, and you can change these later in Group settings."
+                android:textColor="@color/mm_text_secondary"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Bottom bar -->
+    <View style="@style/MM.Divider" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/mm_surface"
+        android:padding="16dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button_create_group"
+            style="@style/MM.Button.Primary"
+            android:text="Create group" />
+
+        <ProgressBar
+            android:id="@+id/progress"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="center"
+            android:elevation="4dp"
+            android:indeterminateTint="@android:color/white"
+            android:visibility="gone" />
+    </FrameLayout>
+</LinearLayout>

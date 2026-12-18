@@ -1,6 +1,5 @@
 package com.example.fe_mtsproject.data.model
 
-import java.time.LocalDate
 import java.util.UUID
 
 data class GroupModel(
@@ -10,7 +9,14 @@ data class GroupModel(
     val requireApproval: Boolean,
     val membersCanInvite: Boolean,
     val adminsCanCreateActivities: Boolean,
-    val createdAt: LocalDate
+    val createdAt: String
 
 
+)
+
+data class CreateGroupRequest(
+    val name: String,
+    val requireApproval: Boolean,
+    val membersCanInvite: Boolean,
+    val adminsCanCreateActivities: Boolean
 )
