@@ -1,4 +1,4 @@
-package com.example.fe_mtsproject.ui.Groups
+package com.example.fe_mtsproject.ui.groups
 
 import android.content.Intent
 import android.util.Log
@@ -12,6 +12,7 @@ import com.example.fe_mtsproject.data.model.ActivityModel
 import com.example.fe_mtsproject.data.model.GroupMemberModel
 import com.example.fe_mtsproject.data.model.GroupModel
 import com.example.fe_mtsproject.data.model.UserModel
+import com.example.fe_mtsproject.ui.groups.detail.GroupDetailActivity
 
 class GroupsAdapter: RecyclerView.Adapter<GroupsAdapter.ViewHolder>() {
     private var _groupList = listOf<GroupModel>()
@@ -55,10 +56,8 @@ class GroupsAdapter: RecyclerView.Adapter<GroupsAdapter.ViewHolder>() {
         holder.tvGroupNotification.visibility = View.GONE
 
         holder.itemView.setOnClickListener {
-            val intent = Intent(holder.itemView.context, GroupDetailActivity::class.java).apply{
-                putExtra("groupId", groupDetail.id)
-                holder.itemView.context.startActivity(this)
-            }
+            val intent = Intent(holder.itemView.context, GroupDetailActivity::class.java)
+                .putExtra("groupId", groupDetail.id.toString())
             holder.itemView.context.startActivity(intent)
         }
     }

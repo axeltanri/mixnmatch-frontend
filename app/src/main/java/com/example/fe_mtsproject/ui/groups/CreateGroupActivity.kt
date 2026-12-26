@@ -1,4 +1,4 @@
-package com.example.fe_mtsproject.ui.Groups
+package com.example.fe_mtsproject.ui.groups
 
 import android.os.Bundle
 import android.util.Log
@@ -24,64 +24,67 @@ class CreateGroupActivity : AppCompatActivity() {
         binding = ActivityCreateGroupBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        binding.toolbar.setNavigationOnClickListener { finish() }
+        binding.toolbar.setNavigationOnClickListener {
+            finish()
+        }
 
-        binding.buttonCreateGroup.setOnClickListener { createGroup() }
+        binding.buttonCreateGroup.setOnClickListener {
+            createGroup()
+        }
 
         binding.inputGroupName.setOnEditorActionListener { _, actionId, _ ->
-            if (actionId == EditorInfo.IME_ACTION_DONE) {
+            if(actionId == EditorInfo.IME_ACTION_DONE){
                 createGroup()
                 true
-            } else false
+            }else false
         }
 
         binding.inputGroupName.doOnTextChanged { _, _, _, _ -> binding.layoutGroupName.error = null }
     }
 
-    private fun createGroup() {
+    private fun createGroup(){
         val name = binding.inputGroupName.text.toString().trim()
-        if (name.isEmpty()) {
+        if(name.isEmpty()){
             binding.layoutGroupName.error = "Enter a group name"
             return
         }
 
         val userId = Session.userId(this)
-        if (userId == null) {
+        if(userId == null){
             Toast.makeText(this, "Please log in again.", Toast.LENGTH_SHORT).show()
             return
         }
 
         val request = CreateGroupRequest(
-            name = name,
-            requireApproval = binding.switchNeedApproval.isChecked,
-            membersCanInvite = binding.switchMembersInvite.isChecked,
-            adminsCanCreateActivities = binding.switchAdminsCreate.isChecked
+            name,
+            binding.switchNeedApproval.isChecked,
+            binding.switchMembersInvite.isChecked,
+            binding.switchAdminsCreate.isChecked
         )
 
         lifecycleScope.launch {
             setLoading(true)
-            try {
+            try{
                 val group = ApiClient.groups.createGroup(request)
-
                 ApiClient.groupMembers.createGroupMember(
-                    CreateGroupMemberRequest(group.id, userId, role = "owner", status = "active")
+                    CreateGroupMemberRequest(group.id, userId, "owner", "active")
                 )
 
                 Toast.makeText(this@CreateGroupActivity, "Created ${group.name}", Toast.LENGTH_SHORT).show()
-                setResult(RESULT_OK)
                 finish()
-            } catch (e: HttpException) {
-                Log.e("CreateGroupActivity", "Create group rejected: ${e.code()}", e)
-                val message = when (e.code()) {
-                    400 -> "Check the group name and try again."
-                    401 -> "Your session expired. Please log in again."
-                    else -> "Couldn't create the group. Please try again."
+            }catch(e: HttpException){
+                Log.e("CreateGroupActivity", "Create group rejected ${e.code()}", e)
+                if(e.code() == 400){
+                    Toast.makeText(this@CreateGroupActivity, "Check the group name and try again.", Toast.LENGTH_SHORT).show()
+                }else if(e.code() == 401){
+                    Toast.makeText(this@CreateGroupActivity, "Your session expired. Please log in again.", Toast.LENGTH_SHORT).show()
+                }else{
+                    Toast.makeText(this@CreateGroupActivity, "Couldn't create the group. Please try again.", Toast.LENGTH_SHORT).show()
                 }
-                Toast.makeText(this@CreateGroupActivity, message, Toast.LENGTH_SHORT).show()
-            } catch (e: Exception) {
+            }catch (e: Exception){
                 Log.e("CreateGroupActivity", "Create group failed", e)
                 Toast.makeText(this@CreateGroupActivity, "Couldn't reach the server.", Toast.LENGTH_SHORT).show()
-            } finally {
+            }finally {
                 setLoading(false)
             }
         }

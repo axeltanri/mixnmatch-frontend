@@ -8,7 +8,7 @@
     android:background="@color/mm_background"
     android:fitsSystemWindows="true"
     android:orientation="vertical"
-    tools:context=".ui.Groups.CreateGroupActivity">
+    tools:context=".ui.groups.CreateGroupActivity">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"

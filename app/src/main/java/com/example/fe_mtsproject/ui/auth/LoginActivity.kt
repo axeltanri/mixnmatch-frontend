@@ -1,12 +1,15 @@
-package com.example.fe_mtsproject.ui.Auth
+package com.example.fe_mtsproject.ui.auth
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import retrofit2.HttpException
 import android.os.Bundle
 import android.util.Log
 import android.util.Patterns
 import android.view.View
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doOnTextChanged
 import androidx.lifecycle.lifecycleScope
@@ -17,7 +20,7 @@ import com.example.fe_mtsproject.data.auth.Session
 import com.example.fe_mtsproject.data.model.AuthModel
 import com.example.fe_mtsproject.data.remote.ApiClient
 import com.example.fe_mtsproject.data.remote.AuthApiService
-import com.example.fe_mtsproject.data.ui.Groups.MainActivity
+import com.example.fe_mtsproject.ui.groups.MainActivity
 import com.example.fe_mtsproject.databinding.ActivityLoginBinding
 import kotlinx.coroutines.launch
 import java.util.UUID
@@ -25,6 +28,13 @@ import java.util.UUID
 class LoginActivity : AppCompatActivity() {
     private lateinit var googleAuthClient: GoogleAuthClient
     private lateinit var binding: ActivityLoginBinding
+
+    private val localNetworkPermission =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            if (!granted) {
+                Toast.makeText(this, "The app needs local network access to reach the server.", Toast.LENGTH_LONG).show()
+            }
+        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -54,6 +64,10 @@ class LoginActivity : AppCompatActivity() {
         binding.inputPassword.doOnTextChanged { _, _, _, _ -> binding.layoutEmail.error = null }
         binding.buttonLogin.setOnClickListener {
             login()
+        }
+
+        if (checkSelfPermission(Manifest.permission.ACCESS_LOCAL_NETWORK) != PackageManager.PERMISSION_GRANTED) {
+            localNetworkPermission.launch(Manifest.permission.ACCESS_LOCAL_NETWORK)
         }
 
     }

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- res/layout/ : one owner/admin row on Group settings.
+<!-- res/layout/ : one member row, used on Group settings (Roles) and the Group page (Members tab).
      The adapter hides text_role_status when empty and colors badge_role:
      Owner = mm_primary_soft / mm_primary, Admin = mm_success_soft / mm_green. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -57,5 +57,7 @@
             tools:textColor="@color/mm_green" />
     </LinearLayout>
 
-    <View style="@style/MM.Divider.Inset" />
+    <View
+        android:id="@+id/divider"
+        style="@style/MM.Divider.Inset" />
 </LinearLayout>

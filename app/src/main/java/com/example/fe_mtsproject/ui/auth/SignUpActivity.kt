@@ -1,4 +1,4 @@
-package com.example.fe_mtsproject.ui.Auth
+package com.example.fe_mtsproject.ui.auth
 
 import android.content.Intent
 import android.content.res.ColorStateList
@@ -14,7 +14,7 @@ import com.example.fe_mtsproject.R
 import com.example.fe_mtsproject.data.auth.Session
 import com.example.fe_mtsproject.data.model.CreateUserRequest
 import com.example.fe_mtsproject.data.remote.ApiClient
-import com.example.fe_mtsproject.data.ui.Groups.MainActivity
+import com.example.fe_mtsproject.ui.groups.MainActivity
 import com.example.fe_mtsproject.databinding.ActivitySignUpBinding
 import kotlinx.coroutines.launch
 import retrofit2.HttpException

@@ -2,7 +2,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.INTERNET"/>
-    <!-- Android 17+: needed to reach servers on the local network, like the dev backend at 10.0.2.2 -->
     <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK"/>
 
     <application
@@ -20,7 +19,7 @@
         >
 
         <activity
-            android:name=".ui.Auth.LoginActivity"
+            android:name=".ui.auth.LoginActivity"
             android:windowSoftInputMode="adjustResize"
             android:exported="true">
             <intent-filter>
@@ -30,15 +29,17 @@
         </activity>
 
         <activity
-            android:name=".data.ui.Groups.MainActivity"
+            android:name=".ui.groups.MainActivity"
             android:windowSoftInputMode="adjustResize"/>
 
         <activity
-            android:name=".ui.Auth.SignUpActivity"
+            android:name=".ui.auth.SignUpActivity"
             android:windowSoftInputMode="adjustResize" />
 
+        <activity android:name=".ui.groups.detail.GroupDetailActivity" />
+
         <activity
-            android:name=".ui.Groups.CreateGroupActivity"
+            android:name=".ui.groups.CreateGroupActivity"
             android:windowSoftInputMode="adjustResize" />
 
     </application>

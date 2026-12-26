@@ -1,4 +1,4 @@
-package com.example.fe_mtsproject.data.ui.Groups
+package com.example.fe_mtsproject.ui.groups
 
 import android.content.Intent
 import android.os.Bundle
@@ -17,8 +17,8 @@ import com.example.fe_mtsproject.data.model.GroupModel
 import com.example.fe_mtsproject.data.model.UserModel
 import com.example.fe_mtsproject.data.remote.ApiClient
 import com.example.fe_mtsproject.databinding.ActivityMainBinding
-import com.example.fe_mtsproject.ui.Groups.CreateGroupActivity
-import com.example.fe_mtsproject.ui.Groups.GroupsAdapter
+import com.example.fe_mtsproject.ui.groups.CreateGroupActivity
+import com.example.fe_mtsproject.ui.groups.GroupsAdapter
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import kotlinx.coroutines.launch
 import java.util.UUID

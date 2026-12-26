@@ -9,7 +9,7 @@
     android:background="@color/mm_surface"
     android:fillViewport="true"
     android:fitsSystemWindows="true"
-    tools:context=".ui.Auth.LoginActivity">
+    tools:context=".ui.auth.LoginActivity">
 
     <LinearLayout
         android:layout_width="match_parent"

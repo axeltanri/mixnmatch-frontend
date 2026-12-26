@@ -11,18 +11,17 @@ object ApiClient {
     private const val BASE_URL = "http://10.0.2.2:3000/"
     private lateinit var appContext: Context
 
-    // Called once from MixNMatchApp, so the interceptor can read the saved token.
-    fun init(context: Context) {
+    fun init(context: Context){
         appContext = context.applicationContext
     }
 
     private val authInterceptor = Interceptor { chain ->
         val token = Session.token(appContext)
-        val request = if (token != null) {
+        val request = if(token != null){
             chain.request().newBuilder()
                 .header("Authorization", "Bearer $token")
                 .build()
-        } else {
+        }else{
             chain.request()
         }
         chain.proceed(request)
@@ -46,5 +45,11 @@ object ApiClient {
     }
     val groupMembers: GroupMemberApiService by lazy{
         retrofit.create(GroupMemberApiService::class.java)
+    }
+    val activities: ActivityApiService by lazy{
+        retrofit.create(ActivityApiService::class.java)
+    }
+    val teams: TeamApiService by lazy{
+        retrofit.create(TeamApiService::class.java)
     }
 }

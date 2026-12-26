@@ -9,7 +9,7 @@
     android:background="@color/mm_surface"
     android:fitsSystemWindows="true"
     android:orientation="vertical"
-    tools:context=".ui.Auth.SignUpActivity">
+    tools:context=".ui.auth.SignUpActivity">
 
     <!-- Back arrow only, no title -->
     <com.google.android.material.appbar.MaterialToolbar

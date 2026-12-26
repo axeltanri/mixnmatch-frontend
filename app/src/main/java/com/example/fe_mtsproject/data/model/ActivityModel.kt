@@ -9,6 +9,6 @@ data class ActivityModel(
     val name: String,
     val joinMode: String,
     val status: String,
-    val pickDeadLine: String,
-    val randomizedAfterDeadline: Boolean,
+    val pickDeadline: String?,
+    val randomizeAfterDeadline: Boolean,
 )
